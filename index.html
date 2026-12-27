@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجر قصي لشحن الألعاب</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;margin:0;padding:16px}
+h1{text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#222;border-radius:12px;padding:16px;text-align:center}
+.price{color:#4ade80;font-weight:bold}
+button{background:#22c55e;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:16px}
+#cart{background:#222;border-radius:12px;padding:16px;margin-top:16px}
+</style>
+</head>
+<body>
+<h1>🎮 متجر قصي لشحن الألعاب</h1>
+<div class="grid" id="products"></div>
+<div id="cart">
+<h2>السلة</h2>
+<div id="items">السلة فاضية</div>
+<p>المجموع: <b id="total">0</b> جنيه</p>
+<button onclick="order()">اطلب عبر واتساب</button>
+</div>
+<script>
+const phone="249XXXXXXXXX";
+const products=[
+{name:"شحن فري فاير 100 جوهرة",price:3000},
+{name:"شحن فري فاير 310 جوهرة",price:8500},
+{name:"شحن ببجي 60 UC",price:3500},
+{name:"شحن ببجي 325 UC",price:16000}
+];
+let cart=[];
+const box=document.getElementById("products");
+products.forEach((p,i)=>{
+box.innerHTML+=`<div class="card"><h3>${p.name}</h3><p class="price">${p.price} جنيه</p><button onclick="add(${i})">أضف للسلة</button></div>`;
+});
+function add(i){cart.push(products[i]);show();}
+function show(){
+document.getElementById("items").innerHTML=cart.map(p=>p.name).join("<br>")||"السلة فاضية";
+document.getElementById("total").textContent=cart.reduce((s,p)=>s+p.price,0);
+}
+function order(){
+if(!cart.length)return alert("السلة فاضية");
+let msg="طلب جديد:%0A"+cart.map(p=>p.name+" - "+p.price).join("%0A");
+window.open("https://wa.me/"+phone+"?text="+msg);
+}
+</script>
+</body>
+</html>
